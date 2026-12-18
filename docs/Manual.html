@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Manual de Montaje 2.0</title>
+<style>
+body{font-family:"Segoe UI",system-ui,sans-serif;background:#1b1b1d;color:#d6d6dc;max-width:980px;margin:0 auto;padding:32px 40px;line-height:1.6}
+h1{color:#fff;font-size:30px;margin-bottom:0}h1+p{color:#8c8c96;margin-top:4px}
+h2{color:#3d9bff;border-bottom:1px solid #33333a;padding-bottom:6px;margin-top:42px}
+h3{color:#e6e6ea;margin-top:26px}
+code,kbd{background:#2b2b30;border:1px solid #3a3a40;border-radius:4px;padding:1px 6px;font-family:Consolas,monospace;color:#5ab4ff}
+table{border-collapse:collapse;width:100%;margin:10px 0}td,th{border-bottom:1px solid #2f2f35;padding:6px 10px;text-align:left;vertical-align:top}
+th{color:#8c8c96;font-weight:600}
+.note{background:#232a35;border-left:3px solid #3d9bff;padding:10px 14px;border-radius:4px;margin:14px 0}
+.warn{background:#352d22;border-left:3px solid #e8a33d;padding:10px 14px;border-radius:4px;margin:14px 0}
+nav a{color:#5ab4ff;text-decoration:none;margin-right:14px}
+</style></head><body>
+<h1>Montaje 2.0</h1>
+<p>Editor de vídeo no lineal en C++, con estudio de IA local · Manual de uso</p>
+<nav><a href="#interfaz">Interfaz</a><a href="#editar">Editar</a><a href="#efectos">Efectos</a><a href="#audio">Audio</a><a href="#videoclip">Videoclips</a><a href="#ia">IA</a><a href="#exportar">Exportar</a><a href="#atajos">Atajos</a></nav>
+
+<h2 id="interfaz">1. La interfaz</h2>
+<p>Montaje se organiza en paneles acoplables, como los editores profesionales. Arriba están los <b>espacios de trabajo</b>
+(Montaje, Edición, Color, Efectos, Audio, IA), que recolocan los paneles para cada tarea. Puedes arrastrar cualquier panel por su pestaña,
+cerrarlo y volver a abrirlo desde <b>Ventana</b>.</p>
+<table>
+<tr><th>Panel</th><th>Para qué sirve</th></tr>
+<tr><td>Proyecto</td><td>Tus medios (vídeo, audio, imágenes), carpetas y secuencias. Doble clic: abrir en el monitor de origen. Arrastra a la línea de tiempo para montar. Clic derecho en la cabecera para mostrar más columnas.</td></tr>
+<tr><td>Origen</td><td>Ver un medio antes de usarlo: marca la entrada <kbd>I</kbd> y la salida <kbd>O</kbd> y pulsa <kbd>,</kbd> (insertar) o <kbd>.</kbd> (sobrescribir).</td></tr>
+<tr><td>Programa</td><td>El resultado de la secuencia. La resolución de reproducción (Completa, 1/2, 1/4) hace la reproducción más fluida sin afectar a la exportación.</td></tr>
+<tr><td>Línea de tiempo</td><td>Pistas de vídeo (V1, V2…) arriba y de audio (A1, A2…) abajo. A la izquierda: destino de pista, candado, ocultar/silenciar y solo.</td></tr>
+<tr><td>Herramientas</td><td>La barra vertical junto a la línea de tiempo (ver <a href="#atajos">atajos</a>).</td></tr>
+<tr><td>Controles de efectos</td><td>Todos los parámetros del clip seleccionado, con fotogramas clave.</td></tr>
+<tr><td>Efectos</td><td>Efectos y transiciones de vídeo y de audio, con buscador.</td></tr>
+<tr><td>Mezclador de pistas de audio</td><td>Faders, panorámica, silencio y solo por pista, más el bus principal con medidores.</td></tr>
+<tr><td>Estudio IA</td><td>Paquetes de videoclip, videoclip automático, planos y sonido generados con IA.</td></tr>
+</table>
+
+<h2 id="editar">2. Editar</h2>
+<h3>Importar</h3>
+<p><b>Archivo → Importar</b> (<kbd>Ctrl+I</kbd>) o arrastra archivos o carpetas al panel Proyecto. Se admiten vídeos (MP4, MOV, MKV, AVI, WebM…), audio (WAV, MP3, FLAC, M4A…) e imágenes (PNG, JPG…). Los proyectos <code>.mtj</code> de Montaje 1.x (Python) se abren tal cual.</p>
+<h3>Montar</h3>
+<ul>
+<li>Arrastra medios a una pista: <b>sobrescribe</b>; con <kbd>Ctrl</kbd> pulsado <b>inserta</b> y desplaza lo demás.</li>
+<li>Mueve clips arrastrándolos (se ajustan a cortes, marcadores y cabezal; tecla <kbd>S</kbd> para el imán). <kbd>Alt</kbd>+arrastrar duplica.</li>
+<li>Recorta arrastrando los bordes. Con la herramienta de rizo (<kbd>B</kbd>) se cierra el hueco; con desplazamiento (<kbd>N</kbd>) se mueve el corte entre dos clips; con ajuste de velocidad (<kbd>R</kbd>) el clip se acelera o ralentiza para encajar.</li>
+<li><kbd>C</kbd> cuchilla: corta en el punto (con <kbd>Mayús</kbd>, en todas las pistas). <kbd>Ctrl+K</kbd> corta en el cabezal.</li>
+<li><kbd>Y</kbd> desplazar: cambia qué parte del medio se ve sin mover el clip. <kbd>U</kbd> deslizar: mueve el clip entre sus vecinos.</li>
+<li><kbd>Supr</kbd> borra; <kbd>Mayús+Supr</kbd> borra y cierra el hueco. Clic derecho en un hueco → Borrado de rizo.</li>
+<li>Marca entrada y salida en la secuencia y usa <kbd>;</kbd> (levantar) o <kbd>'</kbd> (extraer).</li>
+<li>Clic derecho en un clip: velocidad/duración, rampas de velocidad, vincular, anidar, etiqueta de color, transición predeterminada…</li>
+</ul>
+<h3>Deshacer</h3><p><kbd>Ctrl+Z</kbd> y <kbd>Ctrl+Mayús+Z</kbd>, con 200 pasos. El proyecto se guarda solo cada 3 minutos en una copia de seguridad.</p>
+
+<h2 id="efectos">3. Efectos, títulos y fotogramas clave</h2>
+<p>Arrastra un efecto del panel Efectos a un clip, o selecciona el clip y haz doble clic en el efecto. Sus controles aparecen en <b>Controles de efectos</b>:</p>
+<ul>
+<li>Los números azules se cambian arrastrando a izquierda o derecha (<kbd>Mayús</kbd> más rápido, <kbd>Ctrl</kbd> fino) o con un clic para escribir.</li>
+<li>El cronómetro activa la animación: a partir de ahí, cada cambio crea un fotograma clave en el cabezal. Las flechas saltan entre fotogramas clave.</li>
+<li>Cada clip de vídeo tiene Movimiento (posición, escala, rotación, anclaje) y Opacidad con 14 modos de fusión; cada clip de audio, Volumen y Panorámica.</li>
+</ul>
+<p>Hay 28 efectos de vídeo (Lumetri con LUT .cube y curvas, desenfoques, incrustación por croma y luma, máscaras, esquinas, ondas, viñeta, sombra…), 4 generadores (título, mate de color, degradado, barras) y 39 transiciones de vídeo.</p>
+<p><b>Títulos</b>: herramienta <kbd>T</kbd> y clic en la línea de tiempo, o <kbd>Ctrl+T</kbd>. El texto, la fuente, el color, el contorno, la sombra, la caja y las animaciones de entrada (aparecer, desplazar, créditos) se ajustan en Controles de efectos.</p>
+
+<h2 id="audio">4. Audio</h2>
+<p>El volumen de cada clip se dibuja como una línea blanca sobre la forma de onda: arrástrala para subir o bajar, <kbd>Ctrl</kbd>+clic (o la pluma <kbd>P</kbd>) añade un fotograma clave. El mezclador controla cada pista y el bus principal.</p>
+<p>Efectos de audio: ecualizadores (3 y 10 bandas, estanterías, filtros), compresor, limitador, puerta, nivelador, de-esser, reductor de ruido espectral, eliminación de zumbido, eco, reverberación, coro, flanger, phaser, trémolo, vibrato, distorsión, bitcrusher, cambio de tono, anchura estéreo… y la suite <b>Montaje Studio</b>: Prisma (EQ de 6 bandas), Forja (compresor), Brisa (reverb), Ámbar (saturación), Muro (limitador), Eco (delay estéreo), Ondas (chorus), Clara (cadena de voz), Puerta, Horizonte (imagen estéreo) y Pulso (transitorios).</p>
+
+<h2 id="videoclip">5. Videoclips</h2>
+<h3>Paquetes de videoclip (.zip)</h3>
+<p><b>Archivo → Importar paquete de videoclip</b> (<kbd>Ctrl+Mayús+I</kbd>), o arrastra el ZIP al panel Proyecto. Un paquete trae:</p>
+<ul><li><code>manifest.json</code> (opcional): el proyecto, la relación de aspecto, la canción y los planos (<code>id</code>, <code>scene</code>, <code>image</code>, <code>prompt</code> o <code>prompt_file</code>, <code>duration_seconds</code>).</li>
+<li>La canción (WAV, MP3…), una imagen por plano y un <code>.txt</code> con el mismo nombre que la imagen con su prompt.</li></ul>
+<p>Sin manifiesto, cada imagen es un plano (en orden alfabético) y su .txt es su prompt. Montaje descomprime el paquete junto al proyecto, crea las carpetas <i>Audio</i> e <i>Imágenes</i> y guarda el prompt con cada foto (pasa el ratón por encima para leerlo).</p>
+<h3>Montar el videoclip</h3>
+<p>Después de importar, elige <b>Montar el videoclip</b> (o clic derecho en la carpeta del paquete). Montaje:</p>
+<ol><li>analiza la canción: tempo, golpes, compases, energía, y dónde empieza y acaba de verdad la música;</li>
+<li>la divide en intro, estrofas, estribillos y cierre (la intro y el cierre duran lo que sugiere el paquete);</li>
+<li>pone en cada parte los planos de la escena que le corresponde (<i>intro</i>, <i>estrofa</i>, <i>estribillo</i>, <i>cierre</i>): en la intro y el cierre en orden (A → B); en estrofas y estribillos alternando (A ↔ B), cortando a ritmo, más rápido en los estribillos;</li>
+<li>mueve la cámara sobre cada foto según su prompt («acercamiento», «alejamiento», «desplazamiento a la derecha», «arco», «desde abajo»…);</li>
+<li>añade fundidos entre partes, un destello al empezar los estribillos (opcional), entrada desde negro, fundido a negro cuando muere la última nota y marcadores con las partes.</li></ol>
+<h3>Videoclip con IA (un clic)</h3>
+<p>Al importar un paquete, pulsa <b>Crear videoclip con IA</b>. Montaje:</p>
+<ol><li>monta enseguida el videoclip con las fotos, para que puedas verlo mientras tanto;</li>
+<li>convierte cada foto en un plano de vídeo con su prompt (Wan 2.2), con una indicación de actuación en directo: rasgueos y pulsaciones al ritmo, cambios de acorde, balanceo con la música. Puedes cambiar ese estilo y cada prompt antes de empezar;</li>
+<li>vuelve a montar el videoclip con los planos de IA, con la misma estructura y los mismos cortes a ritmo. Cada corte toma un momento distinto del plano;</li>
+<li>en los planos marcados como <b>Canta</b> (se marcan solos si el prompt habla de micrófono, voz, cantar o sincronización labial), <b>sincroniza los labios con la voz de la canción</b>: separa la voz del resto con Demucs y mueve la boca con MuseTalk en cada corte, solo donde suena la voz. En los compases instrumentales la boca no se mueve.</li></ol>
+<p>También están en el clic derecho de la carpeta del paquete: <i>Crear el videoclip con IA</i> y <i>Sincronizar labios con la canción</i>. Los labios necesitan una cara de frente y grande. Si la cara no se ve, ese corte se queda como estaba. Hace falta <b>IA → Instalar el sonido y la voz con IA</b> una vez.</p>
+<h3>Videoclip automático con cualquier canción</h3>
+<p><b>IA → Videoclip automático</b>: elige una canción y marca las escenas (vídeos o fotos). Opciones: ritmo de los cortes, seguir la energía, orden, fundidos, pulso de zoom en cada compás y destellos.</p>
+
+<h2 id="ia">6. Estudio IA</h2>
+<p>La IA funciona en tu tarjeta gráfica (8 GB de VRAM bastan) sin servidores de pago. Si ya tienes Montaje 1.x con la IA instalada, Montaje 2.0 la usa directamente (<b>IA → Ubicación de la IA</b> si no la encuentra solo). Si no, <b>IA → Instalar o reparar la IA</b> descarga Python, PyTorch, ComfyUI y los modelos (decenas de GB, una sola vez).</p>
+<ul>
+<li><b>Animar fotos con IA</b>: selecciona fotos (por ejemplo las de un paquete) → clic derecho → Animar con IA. Cada foto se convierte en un plano de vídeo con su prompt (Wan 2.2 en ComfyUI). Al terminar, los vídeos sustituyen a las fotos en el videoclip sin mover los cortes.</li>
+<li><b>Sonido con IA</b> (MMAudio): clic derecho en un clip de vídeo → Generar sonido con IA. Crea ambiente y efectos que siguen la imagen y los coloca en una pista de audio libre bajo el clip. No genera palabras: para diálogos están las voces y la sincronización labial de Montaje 1.x. Si falta, <b>IA → Instalar el sonido con IA</b>.</li>
+</ul>
+<div class="warn">La primera vez, cada modelo se descarga (de 2 a 15 GB). Cierra otros programas que usen la GPU (juegos, LM Studio, otro ComfyUI) mientras se genera.</div>
+
+<h2 id="exportar">7. Exportar</h2>
+<p><b>Archivo → Exportar → Medios</b> (<kbd>Ctrl+M</kbd>) o el botón Exportar arriba a la derecha. Para el móvil, WhatsApp, Telegram o Instagram elige <b>MP4 para móvil y WhatsApp (H.264, 720p)</b>. Formatos: H.264 y H.265 en MP4 (con el codificador de la tarjeta gráfica mediante Media Foundation), MPEG-4, MPEG-2, ProRes 422/HQ/4444, DNxHR, audio WAV, AAC, FLAC y AC-3, secuencias de imágenes y el fotograma actual (<kbd>Ctrl+Mayús+E</kbd>). Puedes exportar la secuencia entera o de entrada a salida, a otro tamaño y con la calidad que quieras.</p>
+<p><b>Enter</b> renderiza de entrada a salida en la caché de reproducción (barra verde sobre la regla) para ver en tiempo real los tramos con muchos efectos.</p>
+
+<h2 id="atajos">8. Atajos de teclado</h2>
+<table>
+<tr><th>Tecla</th><th>Acción</th><th>Tecla</th><th>Acción</th></tr>
+<tr><td><kbd>Espacio</kbd></td><td>Reproducir / detener</td><td><kbd>J K L</kbd></td><td>Atrás, pausa, adelante (más rápido al repetir)</td></tr>
+<tr><td><kbd>← →</kbd></td><td>Fotograma a fotograma</td><td><kbd>↑ ↓</kbd></td><td>Punto de edición anterior / siguiente</td></tr>
+<tr><td><kbd>I O</kbd></td><td>Entrada / salida</td><td><kbd>M</kbd></td><td>Marcador</td></tr>
+<tr><td><kbd>, .</kbd></td><td>Insertar / sobrescribir</td><td><kbd>; '</kbd></td><td>Levantar / extraer</td></tr>
+<tr><td><kbd>Ctrl+K</kbd></td><td>Añadir edición</td><td><kbd>Q W</kbd></td><td>Recorte de rizo hasta el cabezal</td></tr>
+<tr><td><kbd>Ctrl+D</kbd></td><td>Transición de vídeo</td><td><kbd>Ctrl+R</kbd></td><td>Velocidad/Duración</td></tr>
+<tr><td><kbd>V</kbd></td><td>Selección</td><td><kbd>A</kbd></td><td>Selección de pista</td></tr>
+<tr><td><kbd>B</kbd></td><td>Edición de rizo</td><td><kbd>N</kbd></td><td>Edición de desplazamiento</td></tr>
+<tr><td><kbd>R</kbd></td><td>Ajuste de velocidad</td><td><kbd>C</kbd></td><td>Cuchilla</td></tr>
+<tr><td><kbd>Y</kbd></td><td>Desplazar</td><td><kbd>U</kbd></td><td>Deslizar</td></tr>
+<tr><td><kbd>P</kbd></td><td>Pluma</td><td><kbd>H Z T</kbd></td><td>Mano, zoom, texto</td></tr>
+<tr><td><kbd>= - \</kbd></td><td>Zoom de la línea de tiempo</td><td><kbd>S</kbd></td><td>Imán</td></tr>
+<tr><td><kbd>Ctrl+S</kbd></td><td>Guardar</td><td><kbd>F1</kbd></td><td>Este manual</td></tr>
+</table>
+
+<h2>9. Diferencias con Montaje 1.x</h2>
+<p>Montaje 2.0 es una reescritura completa en C++: arranca en un segundo, reproduce con el reloj de la tarjeta de sonido y una caché por tramos, y no necesita Python salvo para la IA. Abre los proyectos de la versión 1.x. En esta versión todavía no están: el estabilizador (sus ajustes se conservan), los paneles gráficos propios de Montaje Studio (se controlan desde Controles de efectos), los plugins VST3 externos, los subtítulos y la transcripción, la multicámara, el 5.1, las voces de IA con sincronización labial dentro del editor y el intercambio XML/EDL/OTIO. Para todo eso puedes seguir usando Montaje 1.x en paralelo: comparten la IA y los proyectos.</p>
+</body></html>

@@ -1,0 +1,11 @@
+Montaje 2.0 usa estas bibliotecas de código abierto, que se distribuyen como DLL separadas:
+
+- Qt 6.4.2 (Qt6Core, Qt6Gui, Qt6Widgets y plugins): LGPL v3. https://www.qt.io/licensing  Código: https://download.qt.io/archive/qt/6.4/6.4.2/
+- FFmpeg 6.1.1 (avcodec, avformat, avutil, swscale, swresample), compilado sin componentes GPL: LGPL v2.1+. https://ffmpeg.org/legal.html
+- OpenH264 2.4.1 (libopenh264.dll), compilado desde el código fuente: licencia BSD de 2 cláusulas.
+- Entorno de ejecución de MinGW-w64 / GCC (libstdc++, libgcc, libgomp, winpthreads): GPL con excepción de enlace / licencias MIT y BSD.
+
+Puedes sustituir esas DLL por versiones compatibles compiladas por ti.
+
+La IA (carpeta ai) instala aparte Python, PyTorch, ComfyUI, Wan 2.2, MMAudio y otros modelos, cada uno con su licencia,
+en tu equipo y solo si lo pides.

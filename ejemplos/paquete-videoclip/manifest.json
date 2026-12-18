@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "project": "Cantautor en directo",
+  "aspect_ratio": "16:9",
+  "style": "Cantautor folk americano en directo, guitarra acústica, escenario de teatro, luz cinematográfica cálida y azul, bruma",
+  "audio": {
+    "file": "audio/cancion.mp3"
+  },
+  "clip_durations_are_suggestions": true,
+  "shots": [
+    {
+      "id": "01A",
+      "scene": "intro",
+      "image": "imagenes/01A.png",
+      "prompt_file": "prompts/01A.txt",
+      "duration_seconds": 6
+    },
+    {
+      "id": "01B",
+      "scene": "intro",
+      "image": "imagenes/01B.png",
+      "prompt_file": "prompts/01B.txt",
+      "duration_seconds": 5,
+      "sings": true
+    },
+    {
+      "id": "02A",
+      "scene": "estrofa",
+      "image": "imagenes/02A.png",
+      "prompt_file": "prompts/02A.txt",
+      "duration_seconds": 6,
+      "sings": true
+    },
+    {
+      "id": "02B",
+      "scene": "estrofa",
+      "image": "imagenes/02B.png",
+      "prompt_file": "prompts/02B.txt",
+      "duration_seconds": 4
+    },
+    {
+      "id": "03A",
+      "scene": "estribillo",
+      "image": "imagenes/03A.png",
+      "prompt_file": "prompts/03A.txt",
+      "duration_seconds": 6,
+      "sings": true
+    },
+    {
+      "id": "03B",
+      "scene": "estribillo",
+      "image": "imagenes/03B.png",
+      "prompt_file": "prompts/03B.txt",
+      "duration_seconds": 5
+    },
+    {
+      "id": "04A",
+      "scene": "cierre",
+      "image": "imagenes/04A.png",
+      "prompt_file": "prompts/04A.txt",
+      "duration_seconds": 6,
+      "sings": true
+    },
+    {
+      "id": "04B",
+      "scene": "cierre",
+      "image": "imagenes/04B.png",
+      "prompt_file": "prompts/04B.txt",
+      "duration_seconds": 8
+    }
+  ]
+}

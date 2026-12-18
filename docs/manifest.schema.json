@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/nativedu2/Montaje/docs/manifest.schema.json",
+  "title": "Montaje: paquete de videoclip (manifest.json), versión 1",
+  "type": "object",
+  "required": ["audio", "shots"],
+  "properties": {
+    "schema_version": {"type": "integer", "const": 1},
+    "project": {"type": "string", "description": "Nombre del videoclip"},
+    "target": {"type": "string"},
+    "aspect_ratio": {"enum": ["16:9", "9:16", "1:1", "4:5"], "default": "16:9"},
+    "style": {"type": "string", "description": "Estilo común añadido a todos los prompts al generar con IA"},
+    "audio": {
+      "type": "object",
+      "required": ["file"],
+      "properties": {
+        "file": {"type": "string", "description": "Ruta de la canción, relativa a la raíz del paquete"},
+        "duration_seconds": {"type": "number", "minimum": 0}
+      }
+    },
+    "clip_durations_are_suggestions": {"type": "boolean"},
+    "shots": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["image"],
+        "anyOf": [{"required": ["prompt"]}, {"required": ["prompt_file"]}],
+        "properties": {
+          "id": {"type": "string"},
+          "scene": {"type": "string", "description": "intro | estrofa | estribillo | puente | cierre (y sinónimos)"},
+          "image": {"type": "string"},
+          "prompt": {"type": "string"},
+          "prompt_file": {"type": "string"},
+          "duration_seconds": {"type": "number", "exclusiveMinimum": 0, "default": 5},
+          "sings": {"type": "boolean", "description": "La boca se sincroniza con la voz de la canción"},
+          "lipsync": {"type": "boolean", "description": "Sinónimo de sings"}
+        }
+      }
+    }
+  }
+}

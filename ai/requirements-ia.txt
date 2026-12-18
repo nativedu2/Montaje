@@ -1,0 +1,19 @@
+# Vídeo, voces de España, labios y descarga de audio. PyTorch se instala aparte según la GPU.
+diffusers==0.42.1
+transformers==5.22.1
+accelerate==1.15.0
+huggingface_hub
+sentencepiece
+protobuf
+ftfy
+peft
+scipy
+av==19.0.2
+numpy==2.5.4
+opencv-python-headless==4.14.0.94
+piper-tts==1.8.0
+yt-dlp[default]==2026.10.26
+deno==2.9.8
+# Limpiar voz (MossFormer2, código incluido en montaje/ai/vendor)
+rotary-embedding-torch==0.8.3
+einops

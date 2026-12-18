@@ -1,0 +1,12 @@
+# Dependencias de chatterbox-tts 0.1.7 salvo PyTorch (compartido) y lo que solo usa para otros idiomas o su demo web.
+transformers==5.2.0
+diffusers==0.29.0
+librosa==0.11.0
+s3tokenizer
+resemble-perth>=1.0.0
+conformer==0.3.2
+safetensors==0.5.3
+pyloudnorm
+omegaconf
+huggingface_hub
+numpy>=2
